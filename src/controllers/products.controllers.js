@@ -1,0 +1,107 @@
+import { productsModel } from "../models/products.models.js";
+
+
+
+
+
+export async function getProducts(req,res) {
+
+    try {
+        
+        const products = await productsModel.find();
+
+        if( products.length === 0 ){
+
+            res.status(404).json({ok: false, message: 'No Existen Productos'})
+
+        }else{
+
+           res.status(200).json({ok: true, message : 'Producto Encontrado', data : products})
+
+        }
+
+
+    } catch (error) {
+        
+        console.log(error);
+        res.status(500).json({ok: false, menssage: 'no existe el producto', menssage: error})
+
+    }
+    
+}
+
+
+export async function getOneProduct(req,res) {
+    
+    try {
+    
+      const id = req.params.id
+      const products = await productsModel.findById(id)
+       
+      res.status(200).json({ok:true, menssage: 'Producto Encontrado', data: products})
+
+    } catch (error) {
+     
+      console.log(error)
+      res.status(500).json({ok: false, menssage:'Producto No Encontrado', menssage: error})
+
+    }
+
+}
+
+export async function createProducts(req,res) {
+
+    try {
+        
+        const data = req.body
+        const product = await productsModel.create(data);
+
+        res.status(200).json({ok: true, message:'Producto Creado', data : product})
+
+    } catch (error) {
+        
+        console.log(error)
+        res.status(500).json({ok: false, message:'No Se Creo El Producto', menssage: ' error'})
+
+    }
+    
+}
+
+export async function updateProducts(req,res) {
+    
+    try {
+        
+     const id = req.params.id   
+     const data = req.body
+
+     const product = await productsModel.findByIdAndUpdate(id,data,{new : true} )
+
+     res.status(200).json({ok: true,message: 'Producto Actualizado', data: product})
+
+    } catch (error) {
+        
+        console.log(error)
+        res.status(500).json({ok: false, message : 'No Se Actualizo El Producto '})
+
+    }
+
+}
+
+export async function deleteProducts(req,res) {
+    
+    try {
+        
+        const id = req.params.id
+
+        const product = await productsModel.findByIdAndDelete(id)
+
+        res.status(200).json({ok:true, message:'Producto Eliminado', data: product})
+        
+    } catch (error) {
+        
+        console.log(error);
+        res.status(500).json({ok: false, message: 'Producto No Eliminado',  message: error})
+
+    }
+
+}
