@@ -23,7 +23,7 @@ export async function getServices(req,res) {
  } catch (error) {
     
     console.log(error)
-    res.status(500).json({ok: false, message: 'No se encontro El Servicio'})
+        res.status(500).json({ok: false, message: 'No se encontro El Servicio', error: error.message || error})
 
  }
 }
@@ -41,12 +41,12 @@ export async function getOneService(req,res) {
 
         const service = await servicesModel.findById(id)
 
-        res.status(200).jsom({ok:true, message: 'Servicio Encontrado', data: service})
+        res.status(200).json({ok:true, message: 'Servicio Encontrado', data: service})
 
     } catch (error) {
 
         console.log(error)
-        res.status(404).json({ok:true, message: 'Servicio No Encontrado', message:error })
+        res.status(404).json({ok:false, message: 'Servicio No Encontrado', error: error.message || error })
 
     }
 
@@ -65,7 +65,7 @@ export async function createServices(req,res) {
     } catch (error) {
         
      console.log(error)
-     res.status(500).jsom({ok:false, message:'No Se Creo El Servicio', data: error})
+     res.status(500).json({ok:false, message:'No Se Creo El Servicio', error: error.message || error})
 
     }
 
@@ -84,7 +84,7 @@ export async function updateServices(req,res) {
     } catch (error) {
         
         console.log(error)
-        res.status(400).json({ok:true, message: 'No Se Pudo Actualizar El Servicio'})
+        res.status(400).json({ok:false, message: 'No Se Pudo Actualizar El Servicio', error: error.message || error})
 
     }
     
@@ -94,7 +94,7 @@ export async function deleteServices(req,res) {
     
   try {
     
-        const id = req.paras.id
+        const id = req.params.id
         const services = await servicesModel.findByIdAndDelete(id)
 
         res.status(200).json({ok:true, message:'Servicio Eliminado', data: services})
@@ -102,7 +102,7 @@ export async function deleteServices(req,res) {
   } catch (error) {
 
         console.log(error)
-        res.status(500).json({ok:false, message: 'No Se Elimino El Servicio'})
+        res.status(500).json({ok:false, message: 'No Se Elimino El Servicio', error: error.message || error})
 
   }
 

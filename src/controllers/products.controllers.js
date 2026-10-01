@@ -23,7 +23,7 @@ export async function getProducts(req,res) {
     } catch (error) {
         
         console.log(error);
-        res.status(500).json({ok: false, menssage: 'no existe el producto', menssage: error})
+        res.status(500).json({ok: false, message: 'No se pudo obtener el producto', error: error.message || error})
 
     }
     
@@ -38,18 +38,18 @@ export async function getOneProduct(req,res) {
 
         if(!mongoose.Types.ObjectId.isValid(id)){
 
-            res.status(403).json({ok: false, msg: 'ID Invalido'})
+            return res.status(403).json({ok: false, message: 'ID Invalido'})
 
         }
 
       const products = await productsModel.findById(id)
        
-      res.status(200).json({ok:true, menssage: 'Producto Encontrado', data: products})
+      res.status(200).json({ok:true, message: 'Producto Encontrado', data: products})
 
     } catch (error) {
      
       console.log(error)
-      res.status(500).json({ok: false, menssage:'Producto No Encontrado', menssage: error})
+      res.status(500).json({ok: false, message:'Producto No Encontrado', error: error.message || error})
 
     }
 
@@ -67,7 +67,7 @@ export async function createProducts(req,res) {
     } catch (error) {
         
         console.log(error)
-        res.status(500).json({ok: false, message:'No Se Creo El Producto', menssage: ' error'})
+        res.status(500).json({ok: false, message:'No Se Creo El Producto', error: error.message || error})
 
     }
     
@@ -87,7 +87,7 @@ export async function updateProducts(req,res) {
     } catch (error) {
         
         console.log(error)
-        res.status(500).json({ok: false, message : 'No Se Actualizo El Producto '})
+        res.status(500).json({ok: false, message : 'No Se Actualizo El Producto', error: error.message || error})
 
     }
 
@@ -106,7 +106,7 @@ export async function deleteProducts(req,res) {
     } catch (error) {
         
         console.log(error);
-        res.status(500).json({ok: false, message: 'Producto No Eliminado',  message: error})
+        res.status(500).json({ok: false, message: 'Producto No Eliminado',  error: error.message || error})
 
     }
 

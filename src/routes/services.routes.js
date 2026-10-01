@@ -7,7 +7,7 @@ const servicesRouter = express.Router()
 servicesRouter.get('/services', getServices)
 servicesRouter.get('/services/:id', getOneService)
 servicesRouter.post('/services', createServices)
-servicesRouter.patch('services/:id', updateServices)
+servicesRouter.patch('/services/:id', updateServices)
 servicesRouter.delete('/services/:id', deleteServices)
 
 

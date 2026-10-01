@@ -12,8 +12,8 @@ export async function connectedDB() {
 
     } catch (error) {
         
-        console.log(error)
-        console-log('Error Al Conectar A La Base De Datos')
+        console.error(error)
+        console.log('Error Al Conectar A La Base De Datos')
 
     }
     
