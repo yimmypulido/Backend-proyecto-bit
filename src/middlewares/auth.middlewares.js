@@ -10,17 +10,18 @@ export function auth(req,res,next){
 
         if(!token){
 
-            return res.status(404).json({ok:false, msg: 'Es Necesario El token'})
+            return res.status(401).json({ok:false, msg: 'Es Necesario El token'})
         }
 
         const tokenDecode = jwt.verify(token, env.jwt)
+        req.user = tokenDecode
 
         next();
 
     } catch (error) {
         
         console.log(error)
-        res.status(401).json({ok: false, msg: 'token invalido'})
+        return res.status(401).json({ok: false, msg: 'Token invalido'})
 
     }
 

@@ -58,10 +58,9 @@ export async function createUsers(req,res) {
     try {
         
     const data = req.body
-    console.log (data)
     const users = await usersModel.create(data)
     
-    return res.status(200).json(({ok: true, msg: 'Usuario Creado', data: users}))
+    return res.status(201).json(({ok: true, msg: 'Usuario Creado', data: users}))
 
 } catch (error) {
     
@@ -127,7 +126,7 @@ export async function login(req,res) {
 
         if(!userFound){
 
-            res.status(404).json({ok: false, msg: 'Usuario no encontrado'})
+                return res.status(404).json({ok: false, msg: 'Usuario no encontrado'})
 
         }
 
@@ -135,12 +134,12 @@ export async function login(req,res) {
 
         if(!isMatch){
 
-            res.status(401).json({ok: false, msg : 'Contraseña Incorrecta'})
+            return res.status(401).json({ok: false, msg : 'Contraseña Incorrecta'})
 
         }
 
         userFound.password = undefined
-        const token =jwt.sign({ userFound}, env.jwt) 
+        const token = jwt.sign({ id: userFound._id, role: userFound.role }, env.jwt) 
 
         res.cookie('token', token, {httpOnly: true})
         return res.status(200).json({ok:true, msg :'Inicio Exitoso' })
@@ -165,6 +164,7 @@ export async function loggedOut(req,res) {
     } catch (error) {
         
         console.log(error)
+        return res.status(500).json({ok:false, msg : 'Server Error', data : error.message})
     }
     
 }
