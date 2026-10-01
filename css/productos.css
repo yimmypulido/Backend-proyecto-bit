@@ -23,34 +23,32 @@
 
 
 .img_product{
-
     align-items: center;
-    width: 750px;
-    height: 400px;
-    box-shadow: 0px 0px 40px rgb(7, 7, 7);
-    border-radius: 5%;
-   
+    width: 100%;
+    height: clamp(240px, 40vw, 360px);
+    object-fit: cover;
+    box-shadow: var(--sombra-fuerte);
+    border-radius: var(--radio-card);
 }
 
 .card{
-    
-    width: 800px;
-    height: 610px;
-    padding: 25px;
+    width: min(760px, 90vw);
+    min-height: 560px;
+    padding: clamp(20px, 3vw, 28px);
     border: 4px transparent rgb(255, 255, 255);
-    box-shadow: 0px 0px 40px rgb(0, 0, 0);
-    border-radius: 5%;
-    font-size: 2rem;
-    transition: .6s ease-in-out;
+    box-shadow: var(--sombra-fuerte);
+    border-radius: var(--radio-card);
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    transition: var(--transicion);
     text-decoration: overline rgb(0, 0, 0);
     overflow: hidden;
-    
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(2px);
 }
 
 .card:hover{
-
-     transform: translateX(15px);
-
+     transform: translateY(-8px);
+     box-shadow: var(--sombra-suave);
 }
 
 .text_product{

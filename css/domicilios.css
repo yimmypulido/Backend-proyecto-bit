@@ -29,20 +29,20 @@
 
 
 .list{
-
-    width: 700px;
+    width: min(640px, 90vw);
     margin-top: 25px;
-    padding-left: 15px;
+    padding: clamp(20px, 3vw, 28px);
     border: 4px transparent rgb(255, 255, 255);
-    box-shadow: 0px 0px 40px black;
-    border-radius: 5%;
-    transition: .6s ease-in-out;
+    box-shadow: var(--sombra-fuerte);
+    border-radius: var(--radio-card);
+    transition: var(--transicion);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(2px);
 }
 
 .list:hover{
-
-     transform: translateX(15px);
-
+     transform: translateY(-6px);
+     box-shadow: var(--sombra-suave);
 }
 
 .text_list{
@@ -71,20 +71,20 @@
 }
 
 input{
-
-    background-color: transparent;
-    width: 400px;
+    background-color: rgba(255, 255, 255, 0.92);
+    width: min(400px, 90vw);
     height: 60px;
-    border-radius: 10%;
-    transition: .6s ease-in-out;
-    box-shadow: 0px 0px 40px rgb(0, 0, 0);
-
+    border-radius: var(--radio-card);
+    border: 2px solid rgba(139, 69, 19, 0.25);
+    transition: var(--transicion);
+    box-shadow: var(--sombra-suave);
+    padding: 0 16px;
+    font-size: 1.8rem;
 }
 
 input:hover{
-
-     transform: translateX(15px);
-
+     transform: translateY(-2px);
+     box-shadow: var(--sombra-fuerte);
 }
 
 input::placeholder{
@@ -100,39 +100,39 @@ input::placeholder{
 
 
 .comentarios{
-    
-    padding-top: 15px;
+    padding: 16px;
     font-family: "Libre Baskerville", serif;
     text-align: center;
-    background-color: transparent;
-    width: 500px;
-    height: 60px;
-    border-radius: 5%;
-    transition: .6s ease-in-out;
-    box-shadow: 0px 0px 40px rgb(2, 2, 2);
-    font-size: 2rem;
-
+    background-color: rgba(255, 255, 255, 0.92);
+    width: min(500px, 90vw);
+    min-height: 80px;
+    border-radius: var(--radio-card);
+    border: 2px solid rgba(139, 69, 19, 0.25);
+    transition: var(--transicion);
+    box-shadow: var(--sombra-suave);
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    resize: vertical;
 }
 
 
 button {
-
     cursor: pointer;
-    border-radius: 20%;
-    width: 200px;
-    background-color: transparent;
+    border-radius: var(--radio-card);
+    width: min(200px, 80vw);
+    background: linear-gradient(135deg, rgba(242, 221, 191, 0.98) 0%, rgba(255, 224, 181, 0.98) 100%);
     font-family: "Libre Baskerville", serif;
-    padding: 15px;
-    margin: 0px 50px ;
-    font-size: 2rem;
-    transition: .6s ease-in-out;
-    
+    padding: 16px 20px;
+    margin: 0px 50px;
+    font-size: clamp(1.8rem, 2vw, 2rem);
+    font-weight: 700;
+    transition: var(--transicion);
+    border: 2px solid rgba(139, 69, 19, 0.25);
+    box-shadow: var(--sombra-suave);
 }
 
 button:hover{
-
-     transform: translateX(15px);
-
+     transform: translateY(-3px);
+     box-shadow: var(--sombra-fuerte);
 }
 
 label{
