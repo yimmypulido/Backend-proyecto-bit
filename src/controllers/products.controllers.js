@@ -1,7 +1,5 @@
+import mongoose from "mongoose";
 import { productsModel } from "../models/products.models.js";
-
-
-
 
 
 export async function getProducts(req,res) {
@@ -21,6 +19,7 @@ export async function getProducts(req,res) {
         }
 
 
+
     } catch (error) {
         
         console.log(error);
@@ -36,6 +35,13 @@ export async function getOneProduct(req,res) {
     try {
     
       const id = req.params.id
+
+        if(!mongoose.Types.ObjectId.isValid(id)){
+
+            res.status(403).json({ok: false, msg: 'ID Invalido'})
+
+        }
+
       const products = await productsModel.findById(id)
        
       res.status(200).json({ok:true, menssage: 'Producto Encontrado', data: products})

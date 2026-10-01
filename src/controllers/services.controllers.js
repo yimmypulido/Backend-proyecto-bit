@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { servicesModel } from "../models/services.models.js";
 
 
@@ -32,6 +33,12 @@ export async function getOneService(req,res) {
     try {
         
         const id = req.params.id
+
+        if(!mongoose.Types.ObjectId.isValid(id)){
+
+            res.status(403).json({ok:false, msg: 'ID Invalido'})
+        }
+
         const service = await servicesModel.findById(id)
 
         res.status(200).jsom({ok:true, message: 'Servicio Encontrado', data: service})
@@ -39,7 +46,7 @@ export async function getOneService(req,res) {
     } catch (error) {
 
         console.log(error)
-        res.status(500).json({ok:true, message: 'Servicio No Encontrado', message:error })
+        res.status(404).json({ok:true, message: 'Servicio No Encontrado', message:error })
 
     }
 
