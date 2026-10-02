@@ -119,9 +119,19 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.15;
+  line-height: 1.2;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  /* Sin tracking negativo: Black Ops One ya es condensada y se apretaba */
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+label,
+legend {
+  text-wrap: pretty;
 }
 
 :focus-visible {
@@ -171,8 +181,9 @@ main {
 .section-title {
   font-family: "Black Ops One", Impact, sans-serif;
   font-weight: 400;
+  letter-spacing: 0.005em;
   font-size: clamp(3.2rem, 6.5vw, 5.4rem);
-  line-height: 1.05;
+  line-height: 1.12;
   margin: 1.6rem 0 1.2rem;
 }
 
@@ -526,8 +537,9 @@ main {
 .hero__title {
   font-family: "Black Ops One", Impact, sans-serif;
   font-weight: 400;
+  letter-spacing: 0.005em;
   font-size: clamp(4.2rem, 10vw, 9rem);
-  line-height: 0.98;
+  line-height: 1.06;
   margin: 2.4rem 0 2rem;
   text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
 }

@@ -123,18 +123,126 @@
           </p>
         </div>
 
-        <div class="scrolly" data-active="false" data-step="0">
+        <div class="scrolly" data-active="false">
           <div class="scrolly__stage">
             <div class="scrolly__figure">
-              <span class="scrolly__glow"></span>
-              <span class="scrolly__ring"></span>
 
-              <span class="scrolly__layer scrolly__layer--1">🥟 Masa fresca</span>
-              <span class="scrolly__layer scrolly__layer--2">🥩 Carne desmechada</span>
-              <span class="scrolly__layer scrolly__layer--3">🥚 Huevo + arroz</span>
+              <span class="scrolly__ring" aria-hidden="true"></span>
 
-              <img class="scrolly__img" src="./img/empandas3.png"
-                   alt="Empanada casera de masa dorada de Pasteles de la Abuela">
+              <!-- Empanada desarmada: cada capa se separa con el scroll -->
+              <svg class="empanada" viewBox="0 0 400 440" role="img"
+                   aria-labelledby="empanadaTitle empanadaDesc">
+                <title id="empanadaTitle">Empanada de la Abuela desarmada</title>
+                <desc id="empanadaDesc">
+                  Ilustración de una empanada que se separa en sus capas:
+                  masa, huevo, carne, arroz y la tapa crujiente.
+                </desc>
+
+                <defs>
+                  <linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f8ddaa" />
+                    <stop offset="55%" stop-color="#e6b46c" />
+                    <stop offset="100%" stop-color="#c98b3e" />
+                  </linearGradient>
+
+                  <linearGradient id="gLid" x1="0.1" y1="0" x2="0.9" y2="1">
+                    <stop offset="0%" stop-color="#fdeac4" />
+                    <stop offset="50%" stop-color="#f0c17f" />
+                    <stop offset="100%" stop-color="#d1913f" />
+                  </linearGradient>
+
+                  <linearGradient id="gRice" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fdf7e8" />
+                    <stop offset="100%" stop-color="#e2d5b8" />
+                  </linearGradient>
+
+                  <linearGradient id="gMeat" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9c4433" />
+                    <stop offset="100%" stop-color="#5e2418" />
+                  </linearGradient>
+
+                  <radialGradient id="gYolk" cx="38%" cy="32%" r="72%">
+                    <stop offset="0%" stop-color="#ffe27a" />
+                    <stop offset="60%" stop-color="#f7b731" />
+                    <stop offset="100%" stop-color="#d98a12" />
+                  </radialGradient>
+
+                  <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="12"
+                                  flood-color="#2a1a12" flood-opacity="0.22" />
+                  </filter>
+
+                  <filter id="layerShadow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="7"
+                                  flood-color="#2a1a12" flood-opacity="0.26" />
+                  </filter>
+                </defs>
+
+                <!-- Migas que salen volando al desarmarse -->
+                <g class="empanada__crumbs" aria-hidden="true">
+                  <circle class="crumb" style="--dx:-150px; --dy:-120px; --rot:-260deg" cx="60"  cy="150" r="7" />
+                  <circle class="crumb" style="--dx:-190px; --dy:20px;   --rot:-180deg" cx="52"  cy="230" r="5" />
+                  <circle class="crumb" style="--dx:-120px; --dy:150px;  --rot:-300deg" cx="78"  cy="318" r="6" />
+                  <circle class="crumb" style="--dx:170px;  --dy:-140px; --rot:240deg"  cx="345" cy="140" r="6" />
+                  <circle class="crumb" style="--dx:200px;  --dy:10px;   --rot:320deg"  cx="356" cy="228" r="5" />
+                  <circle class="crumb" style="--dx:130px;  --dy:170px;  --rot:200deg"  cx="332" cy="330" r="7" />
+                  <circle class="crumb" style="--dx:-40px;  --dy:-180px; --rot:-140deg" cx="200" cy="96"  r="5" />
+                  <circle class="crumb" style="--dx:60px;   --dy:190px;  --rot:280deg"  cx="205" cy="356" r="5" />
+                </g>
+
+                <!-- 1. Masa inferior -->
+                <g class="empanada__layer empanada__layer--base" filter="url(#layerShadow)">
+                  <path d="M 35 214 C 35 305 109 379 200 379 C 291 379 365 305 365 214 Z"
+                        fill="url(#gCrust)" />
+                  <path d="M 62 232 C 68 292 118 344 176 356"
+                        fill="none" stroke="#ffffff" stroke-opacity="0.32"
+                        stroke-width="7" stroke-linecap="round" />
+                </g>
+
+                <!-- 2. Arroz -->
+                <g class="empanada__layer empanada__layer--rice" filter="url(#layerShadow)">
+                  <path d="M 52 206 C 60 250 118 282 200 282 C 282 282 340 250 348 206 Z"
+                        fill="url(#gRice)" />
+                </g>
+
+                <!-- 3. Carne molida -->
+                <g class="empanada__layer empanada__layer--meat" filter="url(#layerShadow)">
+                  <path d="M 48 188 C 58 232 122 258 200 258 C 278 258 342 232 352 188 Z"
+                        fill="url(#gMeat)" />
+                </g>
+
+                <!-- 4. Huevo -->
+                <g class="empanada__layer empanada__layer--egg" filter="url(#layerShadow)">
+                  <ellipse cx="200" cy="176" rx="86" ry="34" fill="#fdf3e0" />
+                  <ellipse class="yolk" cx="200" cy="172" rx="42" ry="25" fill="url(#gYolk)" />
+                </g>
+
+                <!-- 5. Tapa de masa + repulgado -->
+                <g class="empanada__layer empanada__layer--lid" filter="url(#layerShadow)">
+                  <path d="M 365 200 C 365 109 291 45 200 45 C 109 45 35 109 35 200 Z"
+                        fill="url(#gLid)" />
+                  <path d="M 96 118 C 120 86 158 68 200 66"
+                        fill="none" stroke="#ffffff" stroke-opacity="0.45"
+                        stroke-width="9" stroke-linecap="round" />
+                  <g class="empanada__crimp">
+                    <circle cx="70"  cy="198" r="9" fill="#e2ab63" />
+                    <circle cx="108" cy="200" r="9" fill="#e2ab63" />
+                    <circle cx="146" cy="201" r="9" fill="#e2ab63" />
+                    <circle cx="184" cy="202" r="9" fill="#e2ab63" />
+                    <circle cx="222" cy="201" r="9" fill="#e2ab63" />
+                    <circle cx="260" cy="200" r="9" fill="#e2ab63" />
+                    <circle cx="298" cy="198" r="9" fill="#e2ab63" />
+                  </g>
+                </g>
+
+                <!-- Sombra de contacto -->
+                <ellipse class="empanada__cast" cx="200" cy="404" rx="118" ry="14"
+                         fill="#2a1a12" opacity="0.16" />
+              </svg>
+
+              <span class="scrolly__tag scrolly__tag--1"><b>Masa</b>recién amasada</span>
+              <span class="scrolly__tag scrolly__tag--2"><b>Relleno</b>carne y huevo</span>
+              <span class="scrolly__tag scrolly__tag--3"><b>Horno</b>dorado al punto</span>
             </div>
           </div>
 

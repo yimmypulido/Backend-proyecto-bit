@@ -16,7 +16,8 @@ const userSchema = mongoose.Schema({
 
         type : String,
         required: true,
-        match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, 'Por Favor Ingrese Un Correo Valido']
+        match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, 'Por Favor Ingrese Un Correo Valido'],
+        trim: true
 
     },
 
@@ -25,7 +26,8 @@ const userSchema = mongoose.Schema({
         type : String,
         required: true,
         match: [/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/, 'Contraseña Incorrecta'],
-        select: true
+        select: true,
+        trim:true
 
     },
     

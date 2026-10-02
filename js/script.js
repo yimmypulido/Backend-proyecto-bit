@@ -81,67 +81,73 @@ function initScrolly() {
   const scrolly = document.querySelector('.scrolly');
   if (!scrolly) return;
 
-  const img = scrolly.querySelector('.scrolly__img');
-  const glow = scrolly.querySelector('.scrolly__glow');
+  const figure = scrolly.querySelector('.scrolly__figure');
+  const stepsWrap = scrolly.querySelector('.scrolly__steps');
   const steps = [...scrolly.querySelectorAll('.scrolly__step')];
 
-  if (!steps.length) return;
+  if (!stepsWrap || !steps.length) return;
 
-  // Estado inicial: la imagen aparece al entrar en la sección
-  const enterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          scrolly.dataset.active = 'true';
-          img.style.transform = 'scale(1) rotate(0deg)';
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
-  enterObserver.observe(scrolly);
-
-  // Si el usuario reduce movimiento, mostramos todo estático
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    scrolly.dataset.active = 'true';
+
+  const clamp01 = (n) => Math.min(1, Math.max(0, n));
+
+  /* Progreso continuo: 0 cuando los pasos entran, 1 cuando salen por debajo */
+  const readProgress = () => {
+    const rect = stepsWrap.getBoundingClientRect();
+    const vh = window.innerHeight;
+
+    // Recorrido útil: desde que el bloque entra por abajo hasta que termina
+    const start = vh * 0.85;
+    const total = rect.height + vh * 0.75;
+    return clamp01((start - rect.top) / total);
+  };
+
+  let ticking = false;
+
+  const apply = () => {
+    ticking = false;
+
+    const progress = reduceMotion ? 0.75 : readProgress();
+
+    if (figure) figure.style.setProperty('--p', progress.toFixed(4));
+
+    if (progress > 0.02) scrolly.dataset.active = 'true';
+
+    // Las etiquetas se revelan por tramos
+    const step = Math.min(steps.length, Math.floor(progress * (steps.length + 1)));
+    if (scrolly.dataset.step !== String(step)) {
+      scrolly.dataset.step = String(step);
+    }
+  };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(apply);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* Resalta el paso que está en el centro de la pantalla */
+  if (!reduceMotion) {
+    const stepObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            steps.forEach((s) => s.classList.toggle('is-active', s === entry.target));
+          }
+        });
+      },
+      { threshold: 0.5, rootMargin: '-20% 0px -20% 0px' }
+    );
+
+    steps.forEach((step) => stepObserver.observe(step));
+  } else {
     steps.forEach((s) => s.classList.add('is-active'));
-    img.style.transform = 'scale(1) rotate(0deg)';
-    return;
   }
 
-  // Scroll suave entre pasos: la imagen rota/escala según el paso activo
-  const stepObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const step = entry.target;
-        if (!entry.isIntersecting) {
-          step.classList.remove('is-active');
-          return;
-        }
-
-        steps.forEach((s) => s.classList.toggle('is-active', s === step));
-
-        const index = Number(step.dataset.step || 1);
-        const progress = index / (steps.length + 1);
-        const scale = 1 + progress * 0.22;
-        const rotate = progress * 16;
-
-        img.style.transform = `scale(${scale.toFixed(3)}) rotate(${rotate.toFixed(2)}deg)`;
-
-        if (glow) {
-          const glowScale = 1 + progress * 0.5;
-          glow.style.transform = `scale(${glowScale.toFixed(3)})`;
-          glow.style.opacity = String(1 - progress * 0.35);
-        }
-
-        scrolly.dataset.step = String(index);
-      });
-    },
-    { threshold: 0.55, rootMargin: '-15% 0px -15% 0px' }
-  );
-
-  steps.forEach((step) => stepObserver.observe(step));
+  apply();
 }
 
 /* --------------------------------------------------------------------------
