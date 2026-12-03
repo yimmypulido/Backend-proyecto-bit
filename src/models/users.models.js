@@ -26,7 +26,7 @@ const userSchema = mongoose.Schema({
         type : String,
         required: true,
         match: [/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/, 'Contraseña Incorrecta'],
-        select: true,
+        select: false,
         trim:true
 
     },
@@ -34,8 +34,8 @@ const userSchema = mongoose.Schema({
     role:{
 
         type : String,
-        enum : ['users', 'admin'],
-        default : 'users'
+        enum : ['user', 'admin'],
+        default : 'user'
 
     }    
 

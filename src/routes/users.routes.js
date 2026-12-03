@@ -1,15 +1,16 @@
 import express, { Router } from 'express'
-import { createUsers, deleteUsers, getOneUsers, getUsers, loggedOut, login, updateUsers } from '../controllers/users.controllers.js';
-import { auth } from '../middlewares/auth.middlewares.js';
+import { createUsers, deleteUsers, getOneUsers, getSession, getUsers, loggedOut, login, updateUsers } from '../controllers/users.controllers.js';
+import { auth, authRole } from '../middlewares/auth.middlewares.js';
 
 const usersRouter = express.Router();
 
-usersRouter.get('/users', getUsers);
-usersRouter.get('/users/:id', getOneUsers);
+usersRouter.get('/users', auth, authRole, getUsers);
+usersRouter.get('/users/:id', auth, authRole, getOneUsers);
 usersRouter.post('/users', createUsers)
-usersRouter.delete('/users/:id', auth, deleteUsers)
-usersRouter.patch('/users/:id', auth, updateUsers)
+usersRouter.delete('/users/:id', auth, authRole, deleteUsers)
+usersRouter.patch('/users/:id', auth, authRole, updateUsers)
 usersRouter.post('/login', login)
+usersRouter.get('/session', auth, getSession)
 usersRouter.post('/loggedOut', loggedOut)
 
 

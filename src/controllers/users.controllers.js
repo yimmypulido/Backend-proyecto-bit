@@ -57,8 +57,9 @@ export async function createUsers(req,res) {
 
     try {
         
-    const data = req.body
-    const users = await usersModel.create(data)
+    const { name, email, password } = req.body
+    const users = await usersModel.create({ name, email, password })
+    users.password = undefined
     
     return res.status(201).json(({ok: true, msg: 'Usuario Creado', data: users}))
 
@@ -142,7 +143,7 @@ export async function login(req,res) {
         const token = jwt.sign({ id: userFound._id, role: userFound.role }, env.jwt) 
 
         res.cookie('token', token, {httpOnly: true})
-        return res.status(200).json({ok:true, msg :'Inicio Exitoso' })
+        return res.status(200).json({ok: true, msg: 'Inicio exitoso', data: {role: userFound.role}})
 
     } catch (error) {
         
@@ -153,6 +154,11 @@ export async function login(req,res) {
     
 }
 
+
+export function getSession(req, res) {
+    res.set('Cache-Control', 'no-store');
+    return res.json({ok: true, data: {role: req.user.role}});
+}
 
 export async function loggedOut(req,res) {
 
